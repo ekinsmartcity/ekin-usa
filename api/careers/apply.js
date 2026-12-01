@@ -82,6 +82,15 @@ async function postBloom(key, payload) {
   return last;
 }
 
+// Bloom already holds the CV (sent as base64), so the public Blob copy is deleted once delivered.
+async function removeCv(url) {
+  try {
+    const { del } = require('@vercel/blob');
+    const token = process.env.BLOB_READ_WRITE_TOKEN || Object.keys(process.env).filter((k) => /READ_WRITE_TOKEN$/.test(k) && !/^MANUALS/.test(k)).map((k) => process.env[k]).find(Boolean);
+    if (token) await del(url, { token });
+  } catch (e) { console.error('[careers] CV cleanup failed', String(e)); }
+}
+
 async function sendMail(f, files, position, ref, pageUrl, note) {
   const key = process.env.RESEND_API_KEY; if (!key) return false;
   const to = String(process.env.CAREERS_TO || 'jobs@ekin.com').split(',').map((s) => s.trim()).filter(Boolean);
@@ -205,6 +214,7 @@ module.exports = async function handler(req, res) {
   if (out.status === 200 && m.ok) {
     if (process.env.CAREERS_EMAIL_COPY === '1') await sendMail(f, files, position, m.applicant || requestId, pageUrl, '');
     if (!m.duplicate) await sendConfirmation(f, position, m.applicant || requestId);
+    if (process.env.CAREERS_EMAIL_COPY !== '1') await removeCv(cv.url);
     return send(res, 200, { ok: true, reference: m.applicant || requestId, duplicate: !!m.duplicate });
   }
   console.error('[careers] Bloom error', out.status, JSON.stringify(m).slice(0, 800));

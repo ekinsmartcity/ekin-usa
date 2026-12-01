@@ -37,7 +37,7 @@ function originAllowed(req) {
   return !o || allow.includes(o);
 }
 
-const blobToken = () => process.env.BLOB_READ_WRITE_TOKEN || (Object.keys(process.env).filter((k) => /READ_WRITE_TOKEN$/.test(k)).map((k) => process.env[k]).find(Boolean)) || '';
+const blobToken = () => process.env.BLOB_READ_WRITE_TOKEN || (Object.keys(process.env).filter((k) => /READ_WRITE_TOKEN$/.test(k) && !/^MANUALS/.test(k)).map((k) => process.env[k]).find(Boolean)) || '';
 const blobEnvNames = () => Object.keys(process.env).filter((k) => /BLOB/.test(k));
 
 module.exports = async function handler(req, res) {
