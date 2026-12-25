@@ -434,7 +434,7 @@ MODULES.forEach(function(m,i){
   var im=document.createElement('img');im.src=m.img;im.alt=m.title+' render for the Ekin Spotter platform';im.className=(i===0?'on':'')+(m.xl?' mpa-xl':'');if(i>0)im.loading='lazy';
   imgs.appendChild(im);
   var blk=document.createElement('article');blk.className='mpa-mblock';
-  blk.innerHTML='<div class="mpa-mimg"><img class="'+(m.xl?'mpa-xl':'')+'" src="'+m.img+'" alt="'+m.title+' render" loading="lazy" /></div><span class="mpa-num">'+m.n+' / 09</span><h3>'+m.title+'</h3><p>'+m.desc+'</p>';
+  blk.innerHTML='<div class="mpa-mimg"><img decoding="async" class="'+(m.xl?'mpa-xl':'')+'" src="'+m.img+'" alt="'+m.title+' render" loading="lazy" /></div><span class="mpa-num">'+m.n+' / 09</span><h3>'+m.title+'</h3><p>'+m.desc+'</p>';
   mob.appendChild(blk);
 });
 var items=idx.querySelectorAll('.mpa-item'),pics=imgs.querySelectorAll('img'),cur=-1;
@@ -513,7 +513,7 @@ update();
           <a href="book-a-demo.html" class="btn btn-primary">Book a Demo <span class="arrow">&rarr;</span></a>
         </div>
       </div>
-      <img class="demo-img demo-pole" src="assets/spotter-cut.png" alt="Ekin Spotter smart pole" loading="lazy" />
+      <img decoding="async" class="demo-img demo-pole" src="assets/spotter-cut.png" alt="Ekin Spotter smart pole" loading="lazy" />
     </div>
   </div>
 </section>
@@ -574,14 +574,14 @@ document.querySelector('.tcard').addEventListener('mouseleave',function(){tauto=
     </div>
     <div class="pe-rows reveal">
       <div class="pe-row pe-row-1">
-      <a class="pe-card pe-lead" href="maestro-os.html"><img src="assets/maestro-city-red.jpg" alt="A connected city unified by Maestro OS" loading="lazy" /><img class="pe-logo" src="images/hero/maestro-logo.png" alt="Maestro OS" loading="lazy" /><span class="pe-meta"><strong>Maestro OS</strong><em>The command layer where connected city intelligence becomes coordinated action.</em></span><span class="pe-arrow" aria-hidden="true">&#8599;</span></a>
-      <a class="pe-card" href="patrol-g2.html"><img src="assets/patrol-g2-car-roof.opt.webp" alt="Ekin Patrol G2 on a vehicle roof" loading="lazy" /><span class="pe-meta"><strong>Patrol G2</strong><em>Mobile intelligence that travels with the vehicle and keeps teams aware in real time.</em></span><span class="pe-arrow" aria-hidden="true">&#8599;</span></a>
-      <a class="pe-card" href="spotter.html"><img src="assets/spotter-roadside-wide.opt.webp" alt="Ekin Spotter modular pole installed on a roadside verge" loading="lazy" /><span class="pe-meta"><strong>Spotter</strong><em>A modular city platform uniting traffic insight, environmental data and operations.</em></span><span class="pe-arrow" aria-hidden="true">&#8599;</span></a>
+      <a class="pe-card pe-lead" href="maestro-os.html"><img decoding="async" src="assets/maestro-city-red.jpg" alt="A connected city unified by Maestro OS" loading="lazy" /><img decoding="async" class="pe-logo" src="images/hero/maestro-logo.png" alt="Maestro OS" loading="lazy" /><span class="pe-meta"><strong>Maestro OS</strong><em>The command layer where connected city intelligence becomes coordinated action.</em></span><span class="pe-arrow" aria-hidden="true">&#8599;</span></a>
+      <a class="pe-card" href="patrol-g2.html"><img decoding="async" src="assets/patrol-g2-car-roof.opt.webp" alt="Ekin Patrol G2 on a vehicle roof" loading="lazy" /><span class="pe-meta"><strong>Patrol G2</strong><em>Mobile intelligence that travels with the vehicle and keeps teams aware in real time.</em></span><span class="pe-arrow" aria-hidden="true">&#8599;</span></a>
+      <a class="pe-card" href="spotter.html"><img decoding="async" src="assets/spotter-roadside-wide.opt.webp" alt="Ekin Spotter modular pole installed on a roadside verge" loading="lazy" /><span class="pe-meta"><strong>Spotter</strong><em>A modular city platform uniting traffic insight, environmental data and operations.</em></span><span class="pe-arrow" aria-hidden="true">&#8599;</span></a>
       </div>
       <div class="pe-row pe-row-2">
-      <a class="pe-card" href="x-spotter.html"><img src="assets/x-spotter-windscreen.jpg" alt="Ekin X Spotter unit mounted on a vehicle windscreen" loading="lazy" /><span class="pe-meta"><strong>X Spotter</strong><em>Fixed or mobile edge intelligence delivering real time insight across multiple lanes.</em></span><span class="pe-arrow" aria-hidden="true">&#8599;</span></a>
-      <a class="pe-card" href="box-spotter.html"><img src="assets/box-spotter-street-square.opt.webp" alt="Ekin Box Spotter mounted on a street-side arm above a city block" loading="lazy" /><span class="pe-meta"><strong>Box Spotter</strong><em>Rapid deployment intelligence for wherever operational support is needed next.</em></span><span class="pe-arrow" aria-hidden="true">&#8599;</span></a>
-      <a class="pe-card pe-card-bp" href="bike-patrol.html"><picture><source media="(max-width:640px)" srcset="assets/bike-patrol-eco-mobile.webp" /><img src="assets/bike-patrol-ecosystem.opt.webp" alt="Ekin Bike Patrol unit mounted on the handlebars of an Ekin e-bike" loading="lazy" /></picture><span class="pe-meta"><strong>Bike Patrol</strong><em>Full Edge AI intelligence for the agile, e-mobility side of the city.</em></span><span class="pe-arrow" aria-hidden="true">&#8599;</span></a>
+      <a class="pe-card" href="x-spotter.html"><img decoding="async" src="assets/x-spotter-windscreen.jpg" alt="Ekin X Spotter unit mounted on a vehicle windscreen" loading="lazy" /><span class="pe-meta"><strong>X Spotter</strong><em>Fixed or mobile edge intelligence delivering real time insight across multiple lanes.</em></span><span class="pe-arrow" aria-hidden="true">&#8599;</span></a>
+      <a class="pe-card" href="box-spotter.html"><img decoding="async" src="assets/box-spotter-street-square.opt.webp" alt="Ekin Box Spotter mounted on a street-side arm above a city block" loading="lazy" /><span class="pe-meta"><strong>Box Spotter</strong><em>Rapid deployment intelligence for wherever operational support is needed next.</em></span><span class="pe-arrow" aria-hidden="true">&#8599;</span></a>
+      <a class="pe-card pe-card-bp" href="bike-patrol.html"><picture><source media="(max-width:640px)" srcset="assets/bike-patrol-eco-mobile.webp" /><img decoding="async" src="assets/bike-patrol-ecosystem.opt.webp" alt="Ekin Bike Patrol unit mounted on the handlebars of an Ekin e-bike" loading="lazy" /></picture><span class="pe-meta"><strong>Bike Patrol</strong><em>Full Edge AI intelligence for the agile, e-mobility side of the city.</em></span><span class="pe-arrow" aria-hidden="true">&#8599;</span></a>
       </div>
     </div>
   </div>
@@ -595,7 +595,7 @@ document.querySelector('.tcard').addEventListener('mouseleave',function(){tauto=
     <p class="reveal" style="color:rgba(255,255,255,.72);font-size:20px;margin:22px 0 0;max-width:54ch">Book a demo and watch the Ekin Spotter&rsquo;s accuracy in action across speed, parking and surveillance.</p>
     <div class="reveal" style="margin-top:36px;display:flex;gap:14px;justify-content:flex-start;flex-wrap:wrap">
       <a href="book-a-demo.html" class="btn btn-primary" style="padding:16px 30px;font-size:16px">Book a Demo <span class="arrow">&rarr;</span></a>
-      <a href="partners.html" class="btn btn-ghost" style="padding:16px 30px;font-size:16px;color:#fff">Find a partner</a>
+      <a href="#" class="btn btn-ghost" style="padding:16px 30px;font-size:16px;color:#fff">Find a partner</a>
     </div>
   </div>
 </section>
@@ -683,7 +683,7 @@ document.getElementById('newsForm').addEventListener('submit',e=>{
   setTimeout(()=>i.placeholder='Sign up for the newsletter',3500);
 });
 
-(function(){var n=document.getElementById('nav');if(!n)return;function h(){document.documentElement.style.setProperty('--nav-h',n.offsetHeight+'px');}h();window.addEventListener('resize',h);window.addEventListener('scroll',h,{passive:true});})();
+(function(){var n=document.getElementById('nav');if(!n)return;function h(){document.documentElement.style.setProperty('--nav-h',n.offsetHeight+'px');}h();window.addEventListener('resize',h);if(window.ResizeObserver)new ResizeObserver(h).observe(n,{box:'border-box'});})();
 </script>
 <script src="assets/ekin-mobile.js?v=20261005b" defer></script>
 <script src="assets/ekin-mobile-media.js?v=20261005b" defer></script>
@@ -691,5 +691,6 @@ document.getElementById('newsForm').addEventListener('submit',e=>{
 <script id="m-mpa-js">(function(){var idx=document.getElementById('mpaIndex');if(!idx||!window.MutationObserver)return;var mq=matchMedia('(max-width:640px)');new MutationObserver(function(){if(!mq.matches)return;var on=idx.querySelector('.mpa-item.on');if(on){var ir=idx.getBoundingClientRect(),br=on.getBoundingClientRect();idx.scrollTo({left:idx.scrollLeft+(br.left+br.width/2)-(ir.left+ir.width/2),behavior:'smooth'})}}).observe(idx,{subtree:true,attributes:true,attributeFilter:['class']})})();</script>
 <script src="assets/ekin-demo-glow.js?v=20261015b"></script>
 <script src="assets/ekin-clean-urls.js?v=20261123a"></script>
+<script src="assets/ekin-flow.js?v=20261225a" defer></script>
 </body>
 </html>

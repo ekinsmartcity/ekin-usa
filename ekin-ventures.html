@@ -877,13 +877,14 @@ if(_nf)_nf.addEventListener('submit',e=>{
 });
 
 
-(function(){var n=document.getElementById('nav');if(!n)return;function h(){document.documentElement.style.setProperty('--nav-h',n.offsetHeight+'px');}h();window.addEventListener('resize',h);window.addEventListener('scroll',h,{passive:true});})();
+(function(){var n=document.getElementById('nav');if(!n)return;function h(){document.documentElement.style.setProperty('--nav-h',n.offsetHeight+'px');}h();window.addEventListener('resize',h);if(window.ResizeObserver)new ResizeObserver(h).observe(n,{box:'border-box'});})();
 </script>
 <script src="assets/mint-forms.js?v=20261005b" defer></script>
 <script src="assets/ekin-mobile.js?v=20261005b" defer></script>
 <script src="assets/ekin-mobile-media.js?v=20261005b" defer></script>
 <script src="assets/ekin-mobile-accordion.js?v=20261005b" defer></script>
 <script src="assets/ekin-clean-urls.js?v=20261123a"></script>
+<script src="assets/ekin-flow.js?v=20261225a" defer></script>
 <script src="assets/ekin-video-defer.js?v=20261120b"></script>
 </body>
 </html>

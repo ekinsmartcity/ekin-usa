@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="robots" content="noindex, nofollow" />
+<title>Ekin / Careers recovery</title>
+<style>
+:root{--bg:#0a0a0a;--line:rgba(255,255,255,.12);--mut:rgba(255,255,255,.55);--acc:#FF3932}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#f2f2f2;font:14px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif}
+a{color:#fff}a:hover{color:var(--acc)}
+.wrap{max-width:1500px;margin:0 auto;padding:28px 20px 80px}
+h1{font-size:22px;margin:0 0 6px}p.note{color:var(--mut);margin:0 0 20px;max-width:900px}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:16px}
+input,button{font:inherit}
+input{background:#141414;border:1px solid var(--line);color:#fff;border-radius:6px;padding:7px 9px;min-width:0;width:100%}
+input[aria-invalid="true"]{border-color:var(--acc)}
+.bar input{width:260px}
+button{background:#fff;color:#000;border:0;border-radius:6px;padding:8px 14px;font-weight:600;cursor:pointer;white-space:nowrap}
+button.ghost{background:transparent;color:#fff;border:1px solid var(--line)}
+button.red{background:var(--acc);color:#fff}
+button:disabled{opacity:.45;cursor:default}
+.sum{display:flex;gap:18px;flex-wrap:wrap;color:var(--mut);margin:4px 0 14px}.sum b{color:#fff}
+table{width:100%;border-collapse:collapse}
+th{text-align:left;font-weight:500;color:var(--mut);font-size:12px;letter-spacing:.06em;text-transform:uppercase;padding:8px 6px;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--bg)}
+td{padding:8px 6px;border-bottom:1px solid rgba(255,255,255,.06);vertical-align:top}
+td.files a{display:block;max-width:220px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:12.5px}
+td.d{white-space:nowrap;color:var(--mut);font-size:12.5px}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(120px,1fr));gap:6px;min-width:620px}
+.grid .w2{grid-column:span 2}
+.st{font-size:12.5px;max-width:240px}
+.st.ok{color:#7be08a}.st.dup{color:#9ecbff}.st.err{color:#ff8a84}.st.skip{color:var(--mut)}
+tr.done td{opacity:.55}
+.tag{display:inline-block;font-size:11px;border:1px solid var(--line);border-radius:999px;padding:2px 7px;color:var(--mut);margin-top:4px}
+#login{max-width:420px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Careers recovery: resend past applications to Ekin Bloom</h1>
+  <p class="note">Lists every application upload stored in the careers Blob store. For each one, check the details (read from the CV or from the stored record), then send it to Bloom. Applications already in Bloom come back as &ldquo;Already in Bloom&rdquo; and are not duplicated. Rows from the same e-mail are sent once.</p>
+  <div class="bar" id="login"><input id="key" type="password" placeholder="Admin key (CAREERS_ADMIN_KEY)" autocomplete="off" /><button id="load">Load</button></div>
+  <div id="app" hidden>
+    <div class="sum" id="sum"></div>
+    <div class="bar"><button class="ghost" id="readAll">Read all CVs</button><button class="red" id="sendAll">Send all ready rows</button><span id="msg" class="st"></span></div>
+    <div style="overflow-x:auto"><table><thead><tr><th>Uploaded</th><th>Files</th><th>Applicant</th><th></th><th>Status</th></tr></thead><tbody id="rows"></tbody></table></div>
+  </div>
+</div>
+<script type="module">
+const $ = (s, r = document) => r.querySelector(s);
+const API = '/api/careers/backfill';
+let KEY = sessionStorage.getItem('ekCareersAdmin') || '';
+$('#key').value = KEY;
+let items = [];
+const esc = (s) => String(s == null ? '' : s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const FIELDS = [['first_name', 'First name'], ['last_name', 'Last name'], ['email', 'E-mail'], ['phone', 'Phone'], ['position_title', 'Position', 'w2'], ['country', 'Country (2 letters)'], ['linkedin', 'LinkedIn']];
+
+async function api(method, body) {
+  const r = await fetch(API, { method, headers: { 'X-Admin-Key': KEY, 'Content-Type': 'application/json' }, body: body ? JSON.stringify(body) : undefined });
+  const j = await r.json().catch(() => ({})); j._status = r.status; return j;
+}
+$('#load').onclick = async () => {
+  KEY = $('#key').value.trim(); sessionStorage.setItem('ekCareersAdmin', KEY);
+  $('#load').disabled = true; $('#load').textContent = 'Loading…';
+  const j = await api('GET');
+  $('#load').disabled = false; $('#load').textContent = 'Load';
+  if (!j.ok) return alert(j.message || 'Could not load (' + j._status + ')');
+  items = j.items.map((it) => {
+    const cv = it.files.find((f) => f.field === 'cv' || f.field === 'resume') || null;
+    const rf = (it.record && it.record.fields) || {};
+    const full = (rf.full_name || '').trim().split(/\s+/);
+    const v = { first_name: rf.first_name || (full.length > 1 ? full.slice(0, -1).join(' ') : full[0] || ''), last_name: rf.last_name || (full.length > 1 ? full[full.length - 1] : ''), email: rf.email || '', phone: rf.phone || '', position_title: (it.record && it.record.position) || '', country: '', linkedin: rf.linkedin || '', cover_letter: rf.summary || '' };
+    return Object.assign(it, { cv, v, state: '', note: it.record ? 'From stored record' : '' });
+  });
+  $('#login').hidden = true; $('#app').hidden = false; render();
+};
+
+function render() {
+  const tb = $('#rows'); tb.innerHTML = '';
+  items.forEach((it, i) => {
+    const tr = document.createElement('tr'); tr.dataset.i = i; if (/ok|dup|skip/.test(it.state)) tr.className = 'done';
+    tr.innerHTML = '<td class="d">' + new Date(it.at).toLocaleString() + '<br /><span class="tag">' + esc(it.id.slice(0, 8)) + '</span></td>' +
+      '<td class="files">' + it.files.map((f) => '<a href="' + esc(f.url) + '" target="_blank" rel="noopener">' + esc(f.field) + ': ' + esc(f.name) + '</a>').join('') + (it.cv ? '' : '<span class="st err">No CV</span>') + '</td>' +
+      '<td><div class="grid">' + FIELDS.map((f) => '<input class="' + (f[2] || '') + '" data-k="' + f[0] + '" placeholder="' + f[1] + '" value="' + esc(it.v[f[0]]) + '" />').join('') + '</div></td>' +
+      '<td><div style="display:flex;flex-direction:column;gap:6px"><button class="ghost rd"' + (it.cv ? '' : ' disabled') + '>Read CV</button><button class="sd"' + (it.cv && !/ok|dup/.test(it.state) ? '' : ' disabled') + '>Send</button></div></td>' +
+      '<td><div class="st ' + (it.state || '') + '">' + esc(it.note) + '</div></td>';
+    tr.querySelectorAll('input').forEach((inp) => inp.addEventListener('input', () => { it.v[inp.dataset.k] = inp.value; inp.removeAttribute('aria-invalid'); }));
+    tr.querySelector('.rd').onclick = () => readCv(it).then(render);
+    tr.querySelector('.sd').onclick = () => sendOne(it).then(render);
+    tb.appendChild(tr);
+  });
+  const c = (s) => items.filter((x) => x.state === s).length;
+  $('#sum').innerHTML = '<span>Uploads <b>' + items.length + '</b></span><span>Sent now <b>' + c('ok') + '</b></span><span>Already in Bloom <b>' + c('dup') + '</b></span><span>Skipped (same person) <b>' + c('skip') + '</b></span><span>Errors <b>' + c('err') + '</b></span><span>Ready <b>' + items.filter(ready).length + '</b></span>';
+}
+const ready = (it) => it.cv && !/ok|dup|skip/.test(it.state) && it.v.first_name && it.v.last_name && /@/.test(it.v.email) && it.v.phone;
+
+async function cvText(it) {
+  const r = await fetch(it.cv.url); const buf = await r.arrayBuffer(); const n = it.cv.name.toLowerCase();
+  if (n.endsWith('.pdf')) {
+    const pdfjs = await import('/assets/vendor/pdf.min.mjs'); pdfjs.GlobalWorkerOptions.workerSrc = '/assets/vendor/pdf.worker.min.mjs';
+    const doc = await pdfjs.getDocument({ data: buf }).promise; let out = '';
+    for (let p = 1; p <= Math.min(doc.numPages, 3); p++) { const tc = await (await doc.getPage(p)).getTextContent(); let y = null; for (const t of tc.items) { if (y !== null && Math.abs(t.transform[5] - y) > 2) out += '\n'; out += t.str + (t.hasEOL ? '\n' : ' '); y = t.transform[5]; } out += '\n'; }
+    return out;
+  }
+  if (n.endsWith('.docx')) {
+    if (!window.mammoth) await new Promise((ok, no) => { const s = document.createElement('script'); s.src = '/assets/vendor/mammoth.browser.min.js'; s.onload = ok; s.onerror = no; document.head.appendChild(s); });
+    return (await window.mammoth.extractRawText({ arrayBuffer: buf })).value;
+  }
+  throw new Error('Cannot read ' + n.split('.').pop().toUpperCase() + ' automatically, fill in by hand');
+}
+function parse(t) {
+  const o = {}; const s = t.replace(/\u00a0/g, ' ');
+  const em = s.match(/[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/); if (em) o.email = em[0];
+  const ph = s.match(/(\+?\d[\d\s().-]{8,}\d)/); if (ph) o.phone = ph[1].replace(/\s+/g, ' ').trim();
+  const li = s.match(/(?:https?:\/\/)?(?:[a-z]{2,3}\.)?linkedin\.com\/in\/[A-Za-z0-9_%-]+/i); if (li) o.linkedin = /^http/.test(li[0]) ? li[0] : 'https://' + li[0];
+  const lines = s.split('\n').map((l) => l.trim()).filter(Boolean).slice(0, 12);
+  const nm = lines.find((l) => /^[\p{L}][\p{L}'.-]+(?:\s+[\p{L}][\p{L}'.-]+){1,3}$/u.test(l) && l.length < 48 && !/curriculum|resume|vitae|cv\b|profile|contact|summary/i.test(l));
+  if (nm) { const p = nm.split(/\s+/).map((w) => w.length > 1 && w === w.toUpperCase() ? w[0] + w.slice(1).toLowerCase() : w); o.last_name = p.pop(); o.first_name = p.join(' '); }
+  return o;
+}
+async function readCv(it) {
+  if (!it.cv) return;
+  it.note = 'Reading CV…'; render();
+  try { const o = parse(await cvText(it)); let n = 0; for (const k in o) if (!it.v[k] && o[k]) { it.v[k] = o[k]; n++; } it.note = n ? 'Read ' + n + ' field(s) from CV. Check before sending.' : 'Nothing found in CV, fill in by hand.'; it.state = it.state === 'err' ? '' : it.state; }
+  catch (e) { it.note = String(e.message || e); }
+}
+async function sendOne(it) {
+  if (!ready(it)) { it.state = 'err'; it.note = 'Fill first name, last name, e-mail and phone.'; return; }
+  it.note = 'Sending…'; render();
+  const j = await api('POST', { id: it.id, at: it.at, fields: it.v, cv: { url: it.cv.url, name: it.cv.name } });
+  if (j.ok) { it.state = j.duplicate ? 'dup' : 'ok'; it.note = j.duplicate ? 'Already in Bloom' + (j.applicant ? ' (' + j.applicant + ')' : '') : 'Sent: ' + (j.applicant || 'ok'); markSame(it); }
+  else { it.state = 'err'; it.note = j.message || ('Error ' + j._status); }
+}
+function markSame(it) {
+  const e = (it.v.email || '').toLowerCase(); if (!e) return;
+  items.forEach((x) => { if (x !== it && (x.v.email || '').toLowerCase() === e && !/ok|dup/.test(x.state)) { x.state = 'skip'; x.note = 'Same person as ' + it.id.slice(0, 8) + ', skipped'; } });
+}
+$('#readAll').onclick = async () => {
+  $('#readAll').disabled = true;
+  for (let i = 0; i < items.length; i++) { const it = items[i]; if (!it.cv || /ok|dup|skip/.test(it.state)) continue; $('#msg').textContent = 'Reading ' + (i + 1) + ' / ' + items.length; if (!(it.v.email && it.v.first_name && it.v.phone)) await readCv(it); }
+  $('#msg').textContent = 'Done. Check the rows, then send.'; $('#readAll').disabled = false; render();
+};
+$('#sendAll').onclick = async () => {
+  if (!confirm('Send all ready rows to Ekin Bloom?')) return;
+  $('#sendAll').disabled = true;
+  const seen = new Set();
+  for (const it of items) { if (!ready(it)) continue; const e = it.v.email.toLowerCase(); if (seen.has(e)) continue; seen.add(e); $('#msg').textContent = 'Sending ' + it.id.slice(0, 8) + '…'; await sendOne(it); render(); }
+  $('#msg').textContent = 'Finished.'; $('#sendAll').disabled = false; render();
+};
+if (KEY) $('#load').click();
+</script>
+</body>

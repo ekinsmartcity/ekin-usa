@@ -843,7 +843,7 @@ if(_nf)_nf.addEventListener('submit',e=>{
   setTimeout(()=>i.placeholder='Sign up for the newsletter',3500);
 });
 
-(function(){var n=document.getElementById('nav');if(!n)return;function h(){document.documentElement.style.setProperty('--nav-h',n.offsetHeight+'px');}h();window.addEventListener('resize',h);window.addEventListener('scroll',h,{passive:true});})();
+(function(){var n=document.getElementById('nav');if(!n)return;function h(){document.documentElement.style.setProperty('--nav-h',n.offsetHeight+'px');}h();window.addEventListener('resize',h);if(window.ResizeObserver)new ResizeObserver(h).observe(n,{box:'border-box'});})();
 </script>
 <script src="assets/ekin-mobile.js?v=20261005b" defer></script>
 <script src="assets/ekin-mobile-media.js?v=20261005b" defer></script>
@@ -883,6 +883,7 @@ html.ir-js body .ir-row.ir-in>img,html.ir-js body .ir-row.ir-in>span:first-child
 <script src="assets/ekin-speed.js?v=20261104us"></script>
 <script src="assets/ekin-traffic.js?v=20261020a"></script>
 <script src="assets/ekin-clean-urls.js?v=20261123a"></script>
+<script src="assets/ekin-flow.js?v=20261225a" defer></script>
 <script src="assets/ekin-connected-traffic.js?v=20261104b" defer></script>
 <script src="assets/ekin-speed-demo.js?v=20261104us" defer></script>
 <script src="assets/ekin-speed-zones.js?v=20261104us" defer></script>

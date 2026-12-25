@@ -566,19 +566,13 @@
     <div class="sec-head reveal"><h1 class="ab-title">Advisory Board</h1></div>
     <div class="ab-grid reveal">
       <article class="ab-card">
-        <div class="ab-photo"><img src="images/board/v4-mark-lamb.opt.jpg" alt="Mark Lamb, retired Sheriff of Pinal County, Arizona" loading="lazy" /></div>
-        <h3>Mark Lamb</h3>
-        <span class="ab-role">Public safety advisor</span>
-        <p>Retired Sheriff of Pinal County, Arizona.</p>
-      </article>
-      <article class="ab-card">
-        <div class="ab-photo"><img src="images/board/v13-jim-harris.opt.jpg" alt="Jim Harris, retired Deputy Police Chief" loading="lazy" /></div>
+        <div class="ab-photo"><img decoding="async" src="images/board/v13-jim-harris.opt.jpg" alt="Jim Harris, retired Deputy Police Chief" loading="lazy" /></div>
         <h3>Jim Harris</h3>
         <span class="ab-role">Public safety advisor</span>
         <p>Retired Deputy Police Chief and Founder &amp; Lead Instructor of the J. Harris Academy of Police Training.</p>
       </article>
       <article class="ab-card">
-        <div class="ab-photo"><img src="images/board/v12-bob-white.opt.jpg" alt="Bob White, retired Sheriff of Pasco County, Florida" loading="lazy" /></div>
+        <div class="ab-photo"><img decoding="async" src="images/board/v12-bob-white.opt.jpg" alt="Bob White, retired Sheriff of Pasco County, Florida" loading="lazy" /></div>
         <h3>Bob White</h3>
         <span class="ab-role">Public safety advisor</span>
         <p>Retired Sheriff of Pasco County, Florida.</p>
@@ -756,11 +750,12 @@ if(_nf)_nf.addEventListener('submit',e=>{
   setTimeout(()=>i.placeholder='Sign up for the newsletter',3500);
 });
 
-(function(){var n=document.getElementById('nav');if(!n)return;function h(){document.documentElement.style.setProperty('--nav-h',n.offsetHeight+'px');}h();window.addEventListener('resize',h);window.addEventListener('scroll',h,{passive:true});})();
+(function(){var n=document.getElementById('nav');if(!n)return;function h(){document.documentElement.style.setProperty('--nav-h',n.offsetHeight+'px');}h();window.addEventListener('resize',h);if(window.ResizeObserver)new ResizeObserver(h).observe(n,{box:'border-box'});})();
 </script>
 <script src="assets/ekin-mobile.js?v=20261005b" defer></script>
 <script src="assets/ekin-mobile-media.js?v=20261005b" defer></script>
 <script src="assets/ekin-mobile-accordion.js?v=20261005b" defer></script>
 <script src="assets/ekin-clean-urls.js?v=20261123a"></script>
+<script src="assets/ekin-flow.js?v=20261225a" defer></script>
 </body>
 </html>

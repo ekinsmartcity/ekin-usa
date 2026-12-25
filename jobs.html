@@ -627,16 +627,11 @@
       </div>
     </aside>
     <div>
-      <div class="jb-count" id="jobsCount">14 open roles</div>
+      <div class="jb-count" id="jobsCount">9 open roles</div>
       <div id="jobsList">
       <div class="jb-dept" data-dept="Sales">
         <h3>Sales</h3>
         <a class="job" href="job-gtm-phoenix.html" data-loc="USA" data-cat="Sales" data-title="gtm | phoenix, az"><div class="jt">GTM | Phoenix, AZ</div><div class="jmeta">USA</div><div class="jarrow">&rarr;</div></a>
-        <a class="job" href="job-regional-sales-manager-east-coast.html" data-loc="USA" data-cat="Sales" data-title="regional sales manager | east coast"><div class="jt">Regional Sales Manager | East Coast</div><div class="jmeta">USA</div><div class="jarrow">&rarr;</div></a>
-        <a class="job" href="job-regional-sales-manager-west-coast.html" data-loc="USA" data-cat="Sales" data-title="regional sales manager | west coast"><div class="jt">Regional Sales Manager | West Coast</div><div class="jmeta">USA</div><div class="jarrow">&rarr;</div></a>
-        <a class="job" href="job-regional-sales-manager-arizona.html" data-loc="USA" data-cat="Sales" data-title="regional sales manager | phoenix, az"><div class="jt">Regional Sales Manager | Phoenix, AZ</div><div class="jmeta">USA</div><div class="jarrow">&rarr;</div></a>
-        <a class="job" href="job-regional-sales-manager-california.html" data-loc="USA" data-cat="Sales" data-title="regional sales manager | southern california"><div class="jt">Regional Sales Manager | Southern California</div><div class="jmeta">USA</div><div class="jarrow">&rarr;</div></a>
-        <a class="job" href="job-regional-sales-manager-florida.html" data-loc="USA" data-cat="Sales" data-title="regional sales manager | miami, fl"><div class="jt">Regional Sales Manager | Miami, FL</div><div class="jmeta">USA</div><div class="jarrow">&rarr;</div></a>
         <a class="job" href="job-regional-sales-manager-new-york.html" data-loc="USA" data-cat="Sales" data-title="regional sales manager | new york"><div class="jt">Regional Sales Manager | New York</div><div class="jmeta">USA</div><div class="jarrow">&rarr;</div></a>
         <a class="job" href="job-regional-sales-manager-texas.html" data-loc="USA" data-cat="Sales" data-title="regional sales manager | texas"><div class="jt">Regional Sales Manager | Texas</div><div class="jmeta">USA</div><div class="jarrow">&rarr;</div></a>
       </div>
@@ -825,11 +820,12 @@ if(_nf)_nf.addEventListener('submit',e=>{
   setTimeout(()=>i.placeholder='Sign up for the newsletter',3500);
 });
 
-(function(){var n=document.getElementById('nav');if(!n)return;function h(){document.documentElement.style.setProperty('--nav-h',n.offsetHeight+'px');}h();window.addEventListener('resize',h);window.addEventListener('scroll',h,{passive:true});})();
+(function(){var n=document.getElementById('nav');if(!n)return;function h(){document.documentElement.style.setProperty('--nav-h',n.offsetHeight+'px');}h();window.addEventListener('resize',h);if(window.ResizeObserver)new ResizeObserver(h).observe(n,{box:'border-box'});})();
 </script>
 <script src="assets/ekin-mobile.js?v=20261005b" defer></script>
 <script src="assets/ekin-mobile-media.js?v=20261005b" defer></script>
 <script src="assets/ekin-mobile-accordion.js?v=20261005b" defer></script>
 <script src="assets/ekin-clean-urls.js?v=20261123a"></script>
+<script src="assets/ekin-flow.js?v=20261225a" defer></script>
 </body>
 </html>

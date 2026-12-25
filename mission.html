@@ -603,7 +603,7 @@
 </section>
 
 <!-- ============ FULL-BLEED 1 ============ -->
-<figure class="ms-bleed" id="next-section"><img src="images/mission-sariyer-office.opt.webp" alt="Ekin Sar&#305;yer office at sunset" loading="lazy" /></figure>
+<figure class="ms-bleed" id="next-section"><img decoding="async" src="images/mission-sariyer-office.opt.webp" alt="Ekin Sar&#305;yer office at sunset" loading="lazy" /></figure>
 
 <!-- ============ STATEMENT ============ -->
 <section class="ms-statement">
@@ -621,13 +621,14 @@
 </section>
 
 <!-- ============ FULL-BLEED 2 ============ -->
-<figure class="ms-bleed"><img src="images/mission-campus-aerial.opt.webp" alt="Aerial view of the Ekin campus above the Bosphorus" loading="lazy" /></figure>
+<figure class="ms-bleed"><img decoding="async" src="images/mission-campus-aerial.opt.webp" alt="Aerial view of the Ekin campus above the Bosphorus" loading="lazy" /></figure>
 
 <!-- ============ GLOBAL OFFICES MAP ============ -->
 <section class="ms-offices" id="offices">
   <div class="wrap off-head">
     <span class="ms-eyebrow">Where we are</span>
     <h2>Engineered in-house. Deployed worldwide.</h2>
+    <p class="ms-off-lead">Ekin is an AI-powered smart city, traffic enforcement and public safety technology company with its U.S. headquarters in Mesa, Arizona. Established in 1998, Ekin designs and builds connected mobile and fixed devices deployed in more than 50 countries.</p>
   </div>
   <div class="off-stage">
     <div id="worldMap" role="img" aria-label="World map of Ekin office locations"></div>
@@ -976,11 +977,12 @@ if(_nf)_nf.addEventListener('submit',e=>{
   setTimeout(()=>i.placeholder='Sign up for the newsletter',3500);
 });
 
-(function(){var n=document.getElementById('nav');if(!n)return;function h(){document.documentElement.style.setProperty('--nav-h',n.offsetHeight+'px');}h();window.addEventListener('resize',h);window.addEventListener('scroll',h,{passive:true});})();
+(function(){var n=document.getElementById('nav');if(!n)return;function h(){document.documentElement.style.setProperty('--nav-h',n.offsetHeight+'px');}h();window.addEventListener('resize',h);if(window.ResizeObserver)new ResizeObserver(h).observe(n,{box:'border-box'});})();
 </script>
 <script src="assets/ekin-mobile.js?v=20261005b" defer></script>
 <script src="assets/ekin-mobile-media.js?v=20261005b" defer></script>
 <script src="assets/ekin-mobile-accordion.js?v=20261005b" defer></script>
 <script src="assets/ekin-clean-urls.js?v=20261123a"></script>
+<script src="assets/ekin-flow.js?v=20261225a" defer></script>
 </body>
 </html>

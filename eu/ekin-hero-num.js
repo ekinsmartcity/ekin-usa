@@ -50,9 +50,9 @@ if(document.readyState==='complete')whenIdle();else addEventListener('load',when
 
 function build(){
 var stage=sec.querySelector('.nhero-stage'),canvas=document.getElementById('nhCanvas');
-var gl=new THREE.WebGLRenderer({canvas:canvas,antialias:true,alpha:false,preserveDrawingBuffer:true,powerPreference:'high-performance'});
+var gl=new THREE.WebGLRenderer({canvas:canvas,antialias:false,alpha:false,preserveDrawingBuffer:false,powerPreference:'high-performance'});
 gl.setClearColor(0x000000,1);
-var DPR=1;
+var DPR=1,QL=1; // QL: resolution scale, lowered automatically on slow graphics
 function rng(s){return function(){s|=0;s=s+0x6D2B79F5|0;var t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
 var R=rng(5);
 function ss(a,b,x){x=Math.min(1,Math.max(0,(x-a)/(b-a)));return x*x*(3-2*x)}
@@ -270,7 +270,7 @@ var cam=new THREE.PerspectiveCamera(50,1,.5,1200);
 var CP=new THREE.CatmullRomCurve3([v3(0,9.5,76),v3(48,42,92),v3(102,120,128)]);
 var CT=new THREE.CatmullRomCurve3([v3(0,6.5,0),v3(0,5,-2),v3(0,0,-6)]);
 var W=1,Hp=1,asp=1,mobile=false;
-function size(){var w=stage.clientWidth,h=stage.clientHeight;if(!w||!h)return;W=w;Hp=h;asp=w/h;mobile=w<760;DPR=Math.min(window.devicePixelRatio||1,mobile?1.5:1.75);gl.setPixelRatio(DPR);gl.setSize(w,h,false)}
+function size(){var w=stage.clientWidth,h=stage.clientHeight;if(!w||!h)return;W=w;Hp=h;asp=w/h;mobile=w<760;DPR=Math.min(window.devicePixelRatio||1,1.5)*QL;gl.setPixelRatio(DPR);gl.setSize(w,h,false)}
 size();
 var tmp=[0,0,0],cp=v3(0,0,0),ct=v3(0,0,0);
 
@@ -330,7 +330,7 @@ function render(p,t,dt,stat){
   gl.render(scene,cam);
 }
 
-var ps=0,t=0,last=0,running=false,visible=true,isReady=false;
+var fc=0,fs=0,ps=0,t=0,last=0,running=false,visible=true,isReady=false;
 function ready(){if(!isReady){isReady=true;setTimeout(function(){sec.classList.add('nh-live')},30)}}
 if(reduced){
   var drawStatic=function(){size();render(.5,0,0,true)};
@@ -341,7 +341,8 @@ if(reduced){
 function frame(now){
   if(!running)return;
   var dt=last?Math.min(.05,(now-last)/1000):0;last=now;t+=dt;
-  ps+=(P-ps)*Math.min(1,dt*4);if(Math.abs(P-ps)<.0003)ps=P;
+  if(dt){fc++;fs+=dt;if(fc>=45){if(fs/fc>.0205&&QL>.65){QL-=.15;size()}fc=0;fs=0}}
+  ps+=(P-ps)*(1-Math.exp(-dt*11));if(Math.abs(P-ps)<.0003)ps=P;
   render(ps,t,dt,false);ready();
   requestAnimationFrame(frame);
 }

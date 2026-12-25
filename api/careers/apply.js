@@ -82,11 +82,21 @@ async function postBloom(key, payload) {
   return last;
 }
 
+function blobTok() { return process.env.BLOB_READ_WRITE_TOKEN || Object.keys(process.env).filter((k) => /READ_WRITE_TOKEN$/.test(k) && !/^MANUALS/.test(k)).map((k) => process.env[k]).find(Boolean); }
+// Undelivered applications are kept as JSON in the careers Blob store (careers/_undelivered/) so none are lost.
+async function keepUndelivered(rid, status, bloom, f, files, position, pageUrl) {
+  try {
+    const { put } = require('@vercel/blob'); const token = blobTok(); if (!token) return;
+    const rec = { request_id: rid, at: new Date().toISOString(), bloom_status: status, bloom_response: bloom, position, page_url: pageUrl, fields: f, files };
+    await put('careers/_undelivered/' + new Date().toISOString().slice(0, 10) + '-' + rid + '.json', JSON.stringify(rec, null, 2), { access: 'public', token, contentType: 'application/json', addRandomSuffix: true });
+  } catch (e) { console.error('[careers] could not store undelivered application', String(e)); }
+}
+
 // Bloom already holds the CV (sent as base64), so the public Blob copy is deleted once delivered.
 async function removeCv(url) {
   try {
     const { del } = require('@vercel/blob');
-    const token = process.env.BLOB_READ_WRITE_TOKEN || Object.keys(process.env).filter((k) => /READ_WRITE_TOKEN$/.test(k) && !/^MANUALS/.test(k)).map((k) => process.env[k]).find(Boolean);
+    const token = blobTok();
     if (token) await del(url, { token });
   } catch (e) { console.error('[careers] CV cleanup failed', String(e)); }
 }
@@ -140,7 +150,7 @@ module.exports = async function handler(req, res) {
   if (!originAllowed(req)) return send(res, 403, { ok: false, message: 'Origin not allowed' });
   const b = await readBody(req);
   if (!b) return send(res, 400, { ok: false, message: 'Invalid request body' });
-  if (b._hp) return send(res, 200, { ok: true });
+  if (b._hp) { console.warn('[careers] honeypot filled, dropped', clip(b.request_id, 64), clip((b.fields || {}).email, 120)); return send(res, 200, { ok: true }); }
 
   const f = {};
   Object.keys(b.fields || {}).slice(0, 80).forEach((k) => { const v = clip(b.fields[k], 4000).trim(); if (v) f[clip(k, 80)] = v; });
@@ -209,15 +219,29 @@ module.exports = async function handler(req, res) {
   if (f.linkedin) payload.linkedin = clip(f.linkedin, 300);
   if (cover) payload.cover_letter = clip(cover, 12000);
 
-  const out = await postBloom(key, payload);
+  let out = await postBloom(key, payload);
+  // Bloom rejects titles it matches to a closed posting; resend into the general pool with the title kept in the cover letter.
+  if (out.status === 400 && /no longer open|not open|closed/i.test(JSON.stringify((out.body || {}).errors || out.body || ''))) {
+    console.error('[careers] Bloom rejected position, resending as general', JSON.stringify(out.body).slice(0, 400));
+    delete payload.position;
+    payload.position_title = 'General application';
+    payload.cover_letter = clip('Applied for: ' + position + '\n\n' + (payload.cover_letter || ''), 12000);
+    out = await postBloom(key, payload);
+    if (out.status === 400 && /no longer open|not open|closed/i.test(JSON.stringify((out.body || {}).errors || out.body || ''))) {
+      delete payload.position_title;
+      out = await postBloom(key, payload);
+    }
+  }
   const m = out.body || {};
   if (out.status === 200 && m.ok) {
+    console.log('[careers] delivered', requestId, m.applicant || '', m.duplicate ? 'duplicate' : '', position);
     if (process.env.CAREERS_EMAIL_COPY === '1') await sendMail(f, files, position, m.applicant || requestId, pageUrl, '');
     if (!m.duplicate) await sendConfirmation(f, position, m.applicant || requestId);
     if (process.env.CAREERS_EMAIL_COPY !== '1') await removeCv(cv.url);
     return send(res, 200, { ok: true, reference: m.applicant || requestId, duplicate: !!m.duplicate });
   }
-  console.error('[careers] Bloom error', out.status, JSON.stringify(m).slice(0, 800));
+  console.error('[careers] Bloom error', out.status, requestId, JSON.stringify(m).slice(0, 800));
+  await keepUndelivered(requestId, out.status, m, f, files, position, pageUrl);
   if (out.status === 400 && m.errors) {
     const errs = {}; let general = '';
     Object.keys(m.errors).forEach((k) => { const v = String(m.errors[k]); if (k === '__') general = v; else { const fk = k === 'cv' ? cvName : (FIELD_MAP[k] || k); errs[fk] = errs[fk] ? errs[fk] + ' ' + v : v; } });

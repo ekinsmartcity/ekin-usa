@@ -55,7 +55,7 @@ var park={x:VX[2]+16,y:HY[4]+16,w:VX[3]-VX[2]-32,h:HY[5]-HY[4]-32};
 var river=[{x:-40,y:1180},{x:420,y:1300},{x:900,y:1330},{x:1500,y:1450},{x:2000,y:1520},{x:2440,y:1560}];
 
 function resize(){
-  dpr=Math.min(window.devicePixelRatio||1,2);
+  dpr=Math.min(window.devicePixelRatio||1,1.5);
   var r=stage.getBoundingClientRect();W=r.width;H=r.height;
   cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);
   ctx.setTransform(dpr,0,0,dpr,0,0);
@@ -66,7 +66,7 @@ if(window.ResizeObserver)new ResizeObserver(resize).observe(stage);
 var f=0,ft=0;
 function onScroll(){
   var r=scroll.getBoundingClientRect(),len=scrollLen();
-  ft=len>0?Math.max(0,Math.min(1,-r.top/len))*N:0;
+  ft=Math.max(0,Math.min(1,-r.top/len))*N;
 }
 window.addEventListener('scroll',onScroll,{passive:true});
 function lerp(a,b,t){return a+(b-a)*t}
@@ -175,12 +175,12 @@ function drawMarkers(c,k,t,fv,pts){
   }
 }
 
-var last=-1;
+var last=-1,run=false,prev=0;
 function frame(ts){
+  if(!run)return;
   if(!stage.offsetParent||!W){if(stage.offsetParent)resize();requestAnimationFrame(frame);return;}
-  if(!isFinite(ft))ft=0;
-  f+=(ft-f)*.09;
-  if(!isFinite(f))f=0;
+  var dt=prev?Math.min(.05,(ts-prev)/1000):.016;prev=ts;
+  f+=(ft-f)*(1-Math.exp(-dt*11));
   var c=cam(f),k=base()*c.z;
   ctx.clearRect(0,0,W,H);
   drawMap(c,k);
@@ -200,7 +200,9 @@ function frame(ts){
   if(cue)cue.style.opacity=f<.35?'1':'0';
   requestAnimationFrame(frame);
 }
-resize();onScroll();requestAnimationFrame(frame);
+resize();onScroll();
+/* draw only while the section is on or near the screen */
+new IntersectionObserver(function(es){var on=es[es.length-1].isIntersecting;if(on&&!run){run=true;prev=0;resize();onScroll();requestAnimationFrame(frame)}else if(!on)run=false},{rootMargin:'200px 0px'}).observe(scroll);
 
 window.addEventListener('keydown',function(e){
   if(e.key!=='ArrowRight'&&e.key!=='ArrowLeft')return;

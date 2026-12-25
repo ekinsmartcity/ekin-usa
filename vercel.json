@@ -3,6 +3,81 @@
   "trailingSlash": false,
   "redirects": [
     {
+      "source": "/us/job-regional-sales-manager-east-coast",
+      "destination": "/us/jobs",
+      "permanent": false
+    },
+    {
+      "source": "/eu/job-regional-sales-manager-east-coast",
+      "destination": "/eu/jobs",
+      "permanent": false
+    },
+    {
+      "source": "/job-regional-sales-manager-east-coast",
+      "destination": "/jobs",
+      "permanent": false
+    },
+    {
+      "source": "/us/job-regional-sales-manager-west-coast",
+      "destination": "/us/jobs",
+      "permanent": false
+    },
+    {
+      "source": "/eu/job-regional-sales-manager-west-coast",
+      "destination": "/eu/jobs",
+      "permanent": false
+    },
+    {
+      "source": "/job-regional-sales-manager-west-coast",
+      "destination": "/jobs",
+      "permanent": false
+    },
+    {
+      "source": "/us/job-regional-sales-manager-arizona",
+      "destination": "/us/jobs",
+      "permanent": false
+    },
+    {
+      "source": "/eu/job-regional-sales-manager-arizona",
+      "destination": "/eu/jobs",
+      "permanent": false
+    },
+    {
+      "source": "/job-regional-sales-manager-arizona",
+      "destination": "/jobs",
+      "permanent": false
+    },
+    {
+      "source": "/us/job-regional-sales-manager-california",
+      "destination": "/us/jobs",
+      "permanent": false
+    },
+    {
+      "source": "/eu/job-regional-sales-manager-california",
+      "destination": "/eu/jobs",
+      "permanent": false
+    },
+    {
+      "source": "/job-regional-sales-manager-california",
+      "destination": "/jobs",
+      "permanent": false
+    },
+    {
+      "source": "/us/job-regional-sales-manager-florida",
+      "destination": "/us/jobs",
+      "permanent": false
+    },
+    {
+      "source": "/eu/job-regional-sales-manager-florida",
+      "destination": "/eu/jobs",
+      "permanent": false
+    },
+    {
+      "source": "/job-regional-sales-manager-florida",
+      "destination": "/jobs",
+      "permanent": false
+    },
+    {
       "source": "/us/ekin-home",
       "destination": "/us",
       "permanent": false

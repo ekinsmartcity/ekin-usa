@@ -597,6 +597,7 @@ form.ekform .fsubmit .btn{width:100%;justify-content:center;padding:16px}
   <div class="wrap off-head">
     <span class="eyebrow" style="color:var(--accent)">Where we are</span>
     <h2>Engineered in-house. Deployed worldwide.</h2>
+    <p class="ms-off-lead">Ekin is an AI-powered smart city, traffic enforcement and public safety technology company with its U.S. headquarters in Mesa, Arizona. Established in 1998, Ekin designs and builds connected mobile and fixed devices deployed in more than 50 countries.</p>
   </div>
   <div class="off-stage">
     <div id="worldMap" role="img" aria-label="World map of Ekin office locations"></div>
@@ -613,8 +614,34 @@ form.ekform .fsubmit .btn{width:100%;justify-content:center;padding:16px}
       <div class="off-pop-body" id="offPopBody"></div>
     </div>
   </div>
+  <div class="wrap">
+    <ul class="off-list">
+      <li class="ol-hq"><span class="ol-tag">U.S. Headquarters</span><h3>Mesa, Arizona <em>United States</em></h3><p class="ol-ent"><strong>Ekin Traffic Solutions Inc.</strong><span>1255 W Baseline Rd., Suite C259, Mesa, AZ 85202, United States</span></p></li>
+      <li><h3>Istanbul <em>T&uuml;rkiye</em></h3><p class="ol-ent"><strong>Ekin Smart City Teknoloji A.&#350;.</strong><span>Gediz Sokak No:7, 34450 Sar&#305;yer / &#304;stanbul</span></p><p class="ol-ent"><strong>Ekin Smart City Teknoloji A.&#350;., Serbest B&ouml;lge &#304;htisas &#350;ubesi</strong><span>Ye&#351;ilk&ouml;y SB, Atat&uuml;rk Havaliman&#305; Serbest B&ouml;lge K Blok, No:11, 34149 Bak&#305;rk&ouml;y / &#304;stanbul</span></p></li>
+      <li><h3>Ankara <em>T&uuml;rkiye</em></h3><p class="ol-ent"><strong>Ekin Software Teknoloji</strong><span>CYBERPARK Cyberplaza C Blok Zemin Kat (&Uuml;niversiteler Mah. &ndash; Bilkent 1), &Ccedil;ankaya / Ankara</span></p><p class="ol-ent"><strong>Ekin Software Teknoloji, &#304;ncek</strong><span>K&#305;z&#305;lca&#351;ar Mahallesi, Zafer Caddesi, No:41-43, G&ouml;lba&#351;&#305; / Ankara</span></p></li>
+      <li><h3>Zug <em>Switzerland</em></h3><p class="ol-ent"><strong>Ekin Swiss AG, Zweigniederlassung Zug</strong><span>Baarerstrasse 137, 6300 Zug</span></p></li>
+      <li><h3>Stuttgart <em>Germany</em></h3><p class="ol-ent"><strong>Ekin Europe GmbH</strong><span>K&ouml;nigstrasse 27, 70173 Stuttgart</span></p></li>
+      <li><h3>Baku <em>Azerbaijan</em></h3><p class="ol-ent"><strong>Ekin Smart City Teknoloji A.&#350;., Az&#601;rbaycan Respublikas&#305;ndak&#305; Filial&#305;</strong><span>Sanan Karimov K&uuml;&ccedil;&#601;si 35C, 1152 M&#601;h. Kat:1, X&#601;tai / Baku</span></p></li>
+      <li><h3>Singapore <em>Singapore</em></h3><p class="ol-ent"><strong>Ekin Singapore</strong></p></li>
+      <li><h3>Miami <em>United States</em></h3><p class="ol-ent"><strong>Ekin LLC</strong><span>78 SW 7th St, Miami, FL 33130, United States</span></p></li>
+      <li><h3>Atlanta <em>United States</em></h3><p class="ol-ent"><strong>Ekin Traffic Solutions</strong><span>305 Trilith Pkwy, Ste 300 #1850, Fayetteville, GA 30214</span></p></li>
+    </ul>
+  </div>
 </section>
 <style>
+.off-list{list-style:none;margin:0;padding:clamp(40px,6vw,80px) 0 clamp(60px,9vh,110px);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(28px,3vw,44px) clamp(20px,2.4vw,36px)}
+.off-list li{border-top:1px solid rgba(255,255,255,.16);padding-top:18px}
+.off-list .ol-hq{grid-column:1/-1;border-top:2px solid var(--accent);padding-top:22px}
+.ol-tag{display:block;margin-bottom:12px;font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+.off-list h3{font-family:var(--display);font-size:20px;font-weight:600;letter-spacing:-.015em;line-height:1.2;color:#fff}
+.off-list .ol-hq h3{font-size:clamp(26px,3vw,40px)}
+.off-list h3 em{display:block;margin-top:6px;font-style:normal;font-size:14px;font-weight:400;letter-spacing:0;color:rgba(255,255,255,.55)}
+.ol-ent{margin-top:14px;font-size:14.5px;line-height:1.55;overflow-wrap:anywhere}
+.ol-ent strong{display:block;font-weight:600;color:rgba(255,255,255,.9)}
+.ol-ent span{display:block;margin-top:3px;color:rgba(255,255,255,.62)}
+.ol-hq .ol-ent{font-size:clamp(16px,1.3vw,18px)}
+@media(max-width:1000px){.off-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.off-list{grid-template-columns:1fr}}
 .ms-offices{padding:clamp(60px,9vh,110px) 0 0;border-top:1px solid var(--line);background:#050505;color:#fff}
 .off-head{padding-bottom:clamp(30px,4.5vw,50px)}
 .ms-offices h2{font-family:var(--display);font-size:clamp(28px,4vw,56px);line-height:1.04;letter-spacing:-.03em;font-weight:600;margin-top:20px;color:#fff;max-width:22ch}
@@ -672,6 +699,8 @@ form.ekform .fsubmit .btn{width:100%;justify-content:center;padding:16px}
 <script>
 (function(){
   var OFFICES=[
+    {city:"Mesa",country:"United States",tag:"U.S. Headquarters",lon:-111.83,lat:33.42,dx:-10,dy:6,anchor:"end",entities:[
+      {name:"Ekin Traffic Solutions Inc.",addr:"1255 W Baseline Rd., Suite C259, Mesa, AZ 85202, United States"}]},
     {city:"Istanbul",country:"T\u00fcrkiye",lon:28.98,lat:41.02,dx:8,dy:-10,entities:[
       {name:"Ekin Smart City Teknoloji A.\u015e.",addr:"Gediz Sokak No:7, 34450 Sar\u0131yer / \u0130stanbul"},
       {name:"Ekin Smart City Teknoloji A.\u015e., Serbest B\u00f6lge \u0130htisas \u015eubesi",addr:"Ye\u015filk\u00f6y SB, Atat\u00fcrk Havaliman\u0131 Serbest B\u00f6lge K Blok, No:11, 34149 Bak\u0131rk\u00f6y / \u0130stanbul"}]},
@@ -689,9 +718,7 @@ form.ekform .fsubmit .btn{width:100%;justify-content:center;padding:16px}
     {city:"Miami",country:"United States",lon:-80.19,lat:25.76,dx:9,dy:9,entities:[
       {name:"Ekin LLC",addr:"78 SW 7th St, Miami, FL 33130, United States"}]},
     {city:"Atlanta",country:"United States",lon:-84.39,lat:33.75,dx:-10,dy:-9,anchor:"end",entities:[
-      {name:"Ekin Traffic Solutions",addr:"305 Trilith Pkwy, Ste 300 #1850, Fayetteville, GA 30214"}]},
-    {city:"Phoenix",country:"United States",lon:-112.07,lat:33.45,dx:-10,dy:6,anchor:"end",entities:[
-      {name:"Ekin Traffic Solutions Inc.",addr:"1255 W Baseline Rd., Suite C259, Mesa, AZ 85202"}]}
+      {name:"Ekin Traffic Solutions",addr:"305 Trilith Pkwy, Ste 300 #1850, Fayetteville, GA 30214"}]}
   ];
   var mapEl=document.getElementById("worldMap"),stage=document.querySelector(".off-stage");
   var pop=document.getElementById("offPop"),popName=document.getElementById("offPopName"),
@@ -705,7 +732,7 @@ form.ekform .fsubmit .btn{width:100%;justify-content:center;padding:16px}
   function show(i,px,py){
     if(open===i){close();return}
     open=i;var o=OFFICES[i];
-    popName.textContent=o.city;popCountry.textContent=o.country;
+    popName.textContent=o.city;popCountry.textContent=o.tag||o.country;
     popBody.innerHTML=o.entities.map(function(en){
       return '<div class="off-entity"><strong>'+en.name+'</strong>'+(en.addr?'<span>'+en.addr+'</span>':'')+'</div>';
     }).join("");
@@ -775,7 +802,7 @@ form.ekform .fsubmit .btn{width:100%;justify-content:center;padding:16px}
       svg.style("touch-action","pan-y");
     }
     svg.call(zoom).on("dblclick.zoom",null);
-    var REG={americas:["Miami","Atlanta","Phoenix"],europe:["Zug","Stuttgart","Istanbul","Ankara","Baku"],asia:["Singapore"]};
+    var REG={americas:["Miami","Atlanta","Mesa"],europe:["Zug","Stuttgart","Istanbul","Ankara","Baku"],asia:["Singapore"]};
     function regionT(key){
       var pts=OFFICES.filter(function(o){return REG[key].indexOf(o.city)>-1}).map(function(o){return proj([o.lon,o.lat])});
       var x0=d3.min(pts,function(p){return p[0]}),x1=d3.max(pts,function(p){return p[0]}),y0=d3.min(pts,function(p){return p[1]}),y1=d3.max(pts,function(p){return p[1]});
@@ -966,11 +993,12 @@ if(_nf)_nf.addEventListener('submit',e=>{
   });
 })();
 
-(function(){var n=document.getElementById('nav');if(!n)return;function h(){document.documentElement.style.setProperty('--nav-h',n.offsetHeight+'px');}h();window.addEventListener('resize',h);window.addEventListener('scroll',h,{passive:true});})();
+(function(){var n=document.getElementById('nav');if(!n)return;function h(){document.documentElement.style.setProperty('--nav-h',n.offsetHeight+'px');}h();window.addEventListener('resize',h);if(window.ResizeObserver)new ResizeObserver(h).observe(n,{box:'border-box'});})();
 </script>
 <script src="assets/ekin-mobile.js?v=20261005b" defer></script>
 <script src="assets/ekin-mobile-media.js?v=20261005b" defer></script>
 <script src="assets/ekin-mobile-accordion.js?v=20261005b" defer></script>
 <script src="assets/ekin-clean-urls.js?v=20261123a"></script>
+<script src="assets/ekin-flow.js?v=20261225a" defer></script>
 </body>
 </html>
